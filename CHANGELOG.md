@@ -1,3 +1,14 @@
+## [2.1.33](https://github.com/DanySK/gradle-pre-commit-git-hooks/compare/2.1.32...2.1.33) (2026-12-02)
+
+### Dependency updates
+
+* **core-deps:** update gradle to v9.9.3 ([#1330](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1330)) ([8fc1584](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/8fc1584a437abc3a3fd9b6455544398a5ff86b22))
+* **deps:** update plugin publishoncentral to v9.3.3 ([#1328](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1328)) ([13b6574](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/13b6574d85a1be9412f2b6764608e1c234a7d70c))
+
+### Build and continuous integration
+
+* **deps:** update actions/setup-node action to v7.2.0 ([#1331](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1331)) ([18ca323](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/18ca323d8624df2c3589c374bad482db52d69333))
+
 ## [2.1.32](https://github.com/DanySK/gradle-pre-commit-git-hooks/compare/2.1.31...2.1.32) (2026-11-20)
 
 ### Dependency updates
