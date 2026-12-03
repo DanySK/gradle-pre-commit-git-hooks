@@ -1,3 +1,12 @@
+## [2.1.34](https://github.com/DanySK/gradle-pre-commit-git-hooks/compare/2.1.33...2.1.34) (2026-12-03)
+
+### Dependency updates
+
+* **core-deps:** update dependency org.jetbrains.kotlin.jvm to v2.5.0 ([#1333](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1333)) ([6165616](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/61656165599da6cd5f68c94f774716278d8a6c81))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.160 ([#1329](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1329)) ([36244e6](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/36244e68835d53447d101882c9edfc550304e2ab))
+* **deps:** update node.js to 26.14 ([#1334](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1334)) ([8206053](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/8206053fc92b59698b36909a2dec35de578bdf67))
+* **deps:** update plugin publishoncentral to v9.3.4 ([#1332](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1332)) ([9bfd415](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/9bfd415853e5154a428e047b321a13791bc464fc))
+
 ## [2.1.33](https://github.com/DanySK/gradle-pre-commit-git-hooks/compare/2.1.32...2.1.33) (2026-12-02)
 
 ### Dependency updates
