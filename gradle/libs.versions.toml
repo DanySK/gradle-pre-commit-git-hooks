@@ -2,7 +2,7 @@
 dokka = "2.3.0"
 konf = "1.1.2"
 kotest = "6.2.7"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 
 [libraries]
 apache-commons-lang3 = "org.apache.commons:commons-lang3:3.22.0"
