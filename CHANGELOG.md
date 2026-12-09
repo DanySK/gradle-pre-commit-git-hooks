@@ -1,3 +1,16 @@
+## [2.1.35](https://github.com/DanySK/gradle-pre-commit-git-hooks/compare/2.1.34...2.1.35) (2026-12-09)
+
+### Dependency updates
+
+* **deps:** update dependency io.github.classgraph:classgraph to v4.8.201 ([#1335](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1335)) ([0909628](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/09096288a7a9757cbc29f16f37f69e4a31679978))
+* **deps:** update dependency semantic-release-preconfigured-conventional-commits to v1.1.161 ([#1336](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1336)) ([2b894ca](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/2b894cabb6b64e1c603ccbd6327ec24ed2864cf4))
+* **deps:** update plugin com.gradle.develocity to v4.6.2 ([#1337](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1337)) ([9cfcd9c](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/9cfcd9c6550879f12fbe15e029ce445c7d70ab80))
+* **deps:** update plugin publishoncentral to v9.3.5 ([#1339](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1339)) ([46a992c](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/46a992cb9dd9199f7531585933147e9c50848b4e))
+
+### Documentation
+
+* **deps:** update dependency org.jetbrains.dokka to v2.3.1 ([#1338](https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/1338)) ([1216266](https://github.com/DanySK/gradle-pre-commit-git-hooks/commit/1216266ae6c2eed41e9436af1db1b6d9c490c6a9))
+
 ## [2.1.34](https://github.com/DanySK/gradle-pre-commit-git-hooks/compare/2.1.33...2.1.34) (2026-12-03)
 
 ### Dependency updates
