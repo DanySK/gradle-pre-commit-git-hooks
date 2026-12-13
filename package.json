@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "semantic-release-preconfigured-conventional-commits": "1.1.161"
+    "semantic-release-preconfigured-conventional-commits": "1.1.162"
   },
   "engines": {
     "node": "26.15"
