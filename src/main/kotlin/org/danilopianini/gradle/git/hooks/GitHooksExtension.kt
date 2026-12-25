@@ -1,6 +1,7 @@
 package org.danilopianini.gradle.git.hooks
 
 import java.io.File
+import java.io.IOException
 import java.io.Serializable
 import org.gradle.api.initialization.Settings
 import org.gradle.api.logging.Logging
@@ -21,7 +22,7 @@ open class GitHooksExtension(repoRoot: File) : Serializable {
     var repoRoot: File = repoRoot
         set(value) {
             require(value.isGitRoot()) {
-                "${value.absolutePath} is not a valid git root (it must contain a .git folder)"
+                "${value.absolutePath} is not a valid git root (it must contain a .git directory or file)"
             }
             pathHasBeenManuallySet = true
             field = value
@@ -70,23 +71,40 @@ open class GitHooksExtension(repoRoot: File) : Serializable {
      * If passed `true`, overwrites in case the script is already present and different than expected.
      */
     fun createHooks(overwriteExisting: Boolean = false) {
-        if (gitDir.isFile && "gitdir:" in gitDir.readText()) {
+        val resolvedHooksFolder = findGitHooksFolder()
+        if (resolvedHooksFolder == null && gitDir.isFile && "gitdir:" in gitDir.readText()) {
             // gets a logger from the settings object
             Logging.getLogger(GitHooksExtension::class.java).warn(
                 """
                 |The git root does not contain a .git folder, but a .git file with a gitdir: directive.
                 |This is typically an indication that the git repository is a detached worktree.
-                |Hooks generation in detached worktrees is not supported, see:
+                |Git could not resolve the hooks directory for this worktree, see:
                 |https://github.com/DanySK/gradle-pre-commit-git-hooks/issues/396
                 """.trimMargin().replace(Regex("\\R"), "\n"),
             )
         } else {
-            actuallyCreateHooks(overwriteExisting)
+            actuallyCreateHooks(resolvedHooksFolder, overwriteExisting)
         }
     }
 
-    private fun actuallyCreateHooks(overwriteExisting: Boolean) {
-        if (gitDir.isFile) {
+    private fun findGitHooksFolder(): File? {
+        val root = repoRoot
+        val git = try {
+            ProcessBuilder("git", "rev-parse", "--git-path", "hooks")
+                .directory(root)
+                .redirectError(ProcessBuilder.Redirect.DISCARD)
+                .start()
+        } catch (_: IOException) {
+            return null
+        }
+        val path = git.inputStream.bufferedReader().use { it.readText().trimEnd('\r', '\n') }
+        return path.takeIf { git.waitFor() == 0 && it.isNotEmpty() }?.let {
+            File(it).let { folder -> if (folder.isAbsolute) folder else File(root, it) }
+        }
+    }
+
+    private fun actuallyCreateHooks(resolvedHooksFolder: File?, overwriteExisting: Boolean) {
+        if (resolvedHooksFolder == null && gitDir.isFile) {
             error(
                 """
                 ${gitDir.absolutePath} exists but it is not a directory. It contains:
@@ -96,7 +114,7 @@ open class GitHooksExtension(repoRoot: File) : Serializable {
                 """.trimIndent(),
             )
         }
-        val hooksFolder = File(gitDir, "hooks")
+        val hooksFolder = resolvedHooksFolder ?: File(gitDir, "hooks")
         if (!hooksFolder.exists()) {
             check(hooksFolder.mkdirs()) {
                 "Directory ${hooksFolder.absolutePath} does not exist and can not be created"
