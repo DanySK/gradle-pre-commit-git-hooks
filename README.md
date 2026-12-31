@@ -47,6 +47,9 @@ gitHooks { extension ->
 }
 ```
 
+When Git is available, the plugin uses the hooks directory reported by Git, including a configured
+`core.hooksPath`. Linked worktrees normally share their hooks directory with the main worktree.
+
 ### Contexts
 
 The plugin has special support for `commit-msg` and `pre-commit` hooks, which are the ones most frequently used.
